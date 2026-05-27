@@ -1,0 +1,38 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void guarda (int m[20][6]) {
+    for (int i = 0; i < 20; i++) {
+        for (int j = 0; j < 6; j++) {
+            printf("Ingrese la cantidad de habitantes en el piso %d, departamento %d:\n", i + 1, j + 1);
+            scanf("%d", &m[i][j]);
+        }
+    }
+}
+void promedio (int m[20][6]) {
+    int total_habitantes = 0;
+    for (int i = 0; i < 20; i++) {
+        for (int j = 0; j < 6; j++) {
+            total_habitantes += m[i][j];
+        }
+    }
+    float promedio_habitantes = (float)total_habitantes / 20;
+    printf("Cantidad promedio de habitantes por piso: %.2f\n", promedio_habitantes);
+}
+void total (int m[20][6]) {
+    int total_habitantes = 0;
+    for (int i = 0; i < 20; i++) {
+        for (int j = 0; j < 6; j++) {
+            total_habitantes += m[i][j];
+        }
+    }
+    printf("Cantidad total de habitantes: %d\n", total_habitantes);
+}
+int main()
+{
+    int habitantes[20][6];
+    guarda(habitantes);
+    total(habitantes);
+    promedio(habitantes);
+    return 0;
+}

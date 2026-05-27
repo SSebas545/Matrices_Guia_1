@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+void guarda (float m[100][3]) {
+    for (int i = 0; i < 100; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("Ingrese la nota para el alumno %d en el trimestre %d:\n", i + 1, j + 1);
+            scanf("%f", &m[i][j]);
+        }
+    }
+}
+void escribe (float m[100][3]) {
+    for (int i = 0; i < 100; i++) {
+        printf("\nLegajo N°%d\n", i + 1);
+        for (int j = 0; j < 3; j++) {
+            printf("%d° Trimestre\n Nota: %.2f\n",j + 1, m[i][j]);
+        }
+    }
+}
+void modificacion(float m[100][3]) {
+    int legajo, trimestre, nueva_nota;
+    char confirmacion[3];
+    do {
+        printf("Ingrese el número de legajo del alumno a corregir (1-100):\n");
+        scanf("%d", &legajo);
+        printf("Ingrese el trimestre a corregir (1, 2 o 3):\n");
+        scanf("%d", &trimestre);
+        printf("Ingrese la nueva nota:\n");
+        scanf("%f", &nueva_nota);
+        
+        printf("La nota anterior para el alumno %d en el trimestre %d es: %.2f\n", legajo, trimestre, m[legajo - 1][trimestre - 1]);
+        printf("¿Confirma la modificación? (SI/NO):\n");
+        scanf("%s", confirmacion);
+        
+        if (strcmp(confirmacion, "SI") == 0 || strcmp(confirmacion, "si") == 0) {
+            m[legajo - 1][trimestre - 1] = nueva_nota;
+            printf("Nota modificada.\n");
+        } else {
+            printf("Modificación cancelada.\n");
+        }
+        
+        printf("¿Desea continuar con más modificaciones? (SI/NO):\n");
+        scanf("%s", confirmacion);
+    } while (strcmp(confirmacion, "SI") == 0 || strcmp(confirmacion, "si") == 0);
+}
+int main()
+{
+    float notas[100][3];
+    guarda(notas);
+    modificacion(notas);
+    escribe(notas);
+    return 0;
+}

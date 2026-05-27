@@ -1,0 +1,94 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void ingresar_datos(int matriz[3][12])
+{
+    int coche, linea, recaudacion;
+    while (1)
+    {
+        printf("Ingrese el número de coche (1-12, o 0 para finalizar): ");
+        scanf("%d", &coche);
+        if (coche == 0)
+            break;
+        printf("Ingrese el número de línea (1-3): ");
+        scanf("%d", &linea);
+        printf("Ingrese la recaudación: ");
+        scanf("%d", &recaudacion);
+        
+        if (linea >= 1 && linea <= 3 && coche >= 1 && coche <= 12)
+        {
+            matriz[linea - 1][coche - 1] += recaudacion;
+        }
+        else
+        {
+            printf("Número de línea o coche inválido\n");
+        }
+    }
+}
+void recaudacion_linea(int matriz[3][12], int recaudacion_por_linea[3])
+{
+    for (int i = 0; i < 3; i++)
+    {
+        recaudacion_por_linea[i] = 0;
+    }
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < 12; j++)
+        {
+            recaudacion_por_linea[i] += matriz[i][j];
+        }
+    }
+    printf("Recaudación por línea:\n");
+    for (int i = 0; i < 3; i++)    {
+        printf("Línea %d: %d\n", i + 1, recaudacion_por_linea[i]);
+    }
+}
+void recaudacion_coche(int matriz[3][12], int recaudacion_por_coche[12][3])
+{
+    for (int j = 0; j < 12; j++)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            recaudacion_por_coche[j][i] = 0;
+        }
+    }
+    for (int j = 0; j < 12; j++)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            recaudacion_por_coche[j][i] += matriz[i][j];
+        }
+    }
+    printf("Recaudación por coche:\n");
+    for (int j = 0; j < 12; j++)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            printf("Linea %d. Coche %d: %d\n", i + 1, j + 1, recaudacion_por_coche[j][i]);
+        }
+    }
+}
+void recaudacion_total(int matriz[3][12], int *recaudacion_total)
+{
+    *recaudacion_total = 0;
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < 12; j++)
+        {
+            *recaudacion_total += matriz[i][j];
+        }
+    }
+    printf("Recaudación total: %d\n", *recaudacion_total);
+}
+int main()
+{
+    int matriz[3][12] = {0};
+    int recaudacion_por_linea[3] = {0};
+    int recaudacion_por_coche[12][3] = {0};
+    int recaudacion_total_variable = 0;
+    ingresar_datos(matriz);
+    recaudacion_coche(matriz, recaudacion_por_coche);
+    recaudacion_linea(matriz, recaudacion_por_linea);
+    recaudacion_total(matriz, &recaudacion_total_variable);
+    return 0;
+} 

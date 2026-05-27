@@ -1,0 +1,66 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+
+void escribe (int m[2][3]) 
+{
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("%d ", m[i][j]);
+        }
+        printf("\n");
+    }
+}
+void guarda (int m[2][3])
+{
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("Ingrese el valor para la posición [%d][%d]:\n", i, j);
+            scanf("%d", &m[i][j]);
+        }
+    }
+}
+void multiplicacion (int m[2][3])
+{
+    for (int j = 0; j < 3; j++) {
+        m[0][j] = m[0][j] * 4;
+    }
+    for (int i = 0; i < 2; i++) {
+        m[i][2] = m[i][2] * 3;
+    }
+}
+void menorValor (int m[2][3], int *menor) 
+{
+    *menor = m[0][0];
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (m[i][j] < *menor) {
+                *menor = m[i][j];
+            }
+        }
+    }
+    printf("El menor valor de la matriz es: %d\n", *menor);
+}
+void sumaM (int m[2][3], int *suma) 
+{
+    *suma = 0;
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            *suma += m[i][j];
+        }
+    }
+    printf("La suma de los elementos de la matriz es: %d\n", *suma);
+}
+int main() {
+    int matriz[2][3], menor, suma;
+    printf("Ingrese los valores para la matriz:\n");
+    guarda(matriz);
+    printf("La matriz ingresada es:\n");
+    escribe(matriz);
+    multiplicacion(matriz);
+    menorValor(matriz, &menor);
+    sumaM(matriz, &suma);
+    printf("La matriz modificada es:\n");
+    escribe(matriz);
+    return 0;
+}

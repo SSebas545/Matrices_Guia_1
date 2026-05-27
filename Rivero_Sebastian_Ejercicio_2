@@ -1,0 +1,38 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+
+void escribe (int m[2][3]) {
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("%d ", m[i][j]);
+        }
+        printf("\n");
+    }
+}
+void guarda (int m[2][3]) {
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("Ingrese el valor para la posición [%d][%d]:\n", i, j);
+            scanf("%d", &m[i][j]);
+        }
+    }
+}
+void multiplicacion (int m[2][3])
+{
+    for (int j = 0; j < 3; j++) {
+        m[0][j] = m[0][j] * 4;
+    }
+    for (int i = 0; i < 2; i++) {
+        m[i][2] = m[i][2] * 3;
+    }
+}
+int main() {
+    int matriz[2][3];
+    printf("Ingrese los valores para la matriz:\n");
+    guarda(matriz);
+    multiplicacion(matriz);
+    printf("La matriz ingresada es:\n");
+    escribe(matriz);
+    return 0;
+}
